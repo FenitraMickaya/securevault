@@ -1,0 +1,243 @@
+/* =====================================================================
+   SecureVault - base.css
+   STRUCTURE et COMPOSANTS. Aucune couleur de marque en dur : tout passe
+   par les tokens -sv-* definis dans theme-vault.css.
+
+   Registre visuel : outil utilitaire, plat et dense.
+   Pas d'ombres, pas de cartes flottantes : le trait et la bande structurent.
+
+   Rappels JavaFX (differents du CSS web) :
+     border-radius      -> -fx-background-radius / -fx-border-radius
+     box-shadow         -> -fx-effect: dropshadow(...)  (non utilise ici)
+     gap                -> -fx-spacing (sur HBox / VBox)
+     padding            -> -fx-padding: haut droite bas gauche
+     var(--x)           -> couleur "looked-up" : -sv-xxx
+   ===================================================================== */
+
+/* ------------------- Tokens par defaut (filet de securite) ------------------- */
+.root {
+    -sv-sidebar:        #1A2130;
+    -sv-sidebar-hover:  #232C3D;
+    -sv-sidebar-active: #2A3446;
+    -sv-sidebar-text:   #C3CAD6;
+    -sv-brand:          #4F8EF7;
+    -sv-bg:             #FFFFFF;
+    -sv-strip:          #F2F3F5;
+    -sv-border:         #E3E6EB;
+    -sv-text:           #111827;
+    -sv-muted:          #6B7280;
+    -sv-hint:           #9CA3AF;
+    -sv-accent:         #2563EB;
+    -sv-accent-dark:    #1D4ED8;
+    -sv-neutral:        #EDEFF3;
+    -sv-neutral-hover:  #E3E6EC;
+    -sv-neutral-border: #D8DCE3;
+
+    -fx-font-family: "Noto Sans";
+    -fx-font-size: 14px;
+    -fx-background-color: -sv-bg;
+}
+
+.app-shell {
+    -fx-background-color: -sv-bg;
+}
+
+/* ------------------------------- Sidebar ------------------------------- */
+.sidebar {
+    -fx-background-color: -sv-sidebar;
+    -fx-padding: 22 14 18 14;
+    -fx-min-width: 255;
+    -fx-pref-width: 255;
+    -fx-max-width: 255;
+}
+
+.brand {
+    -fx-padding: 4 10 28 10;
+}
+
+.brand-name {
+    -fx-text-fill: -sv-brand;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+
+.nav {
+    -fx-padding: 0;
+}
+
+.nav-item {
+    -fx-text-fill: -sv-sidebar-text;
+    -fx-font-size: 14.5px;
+    -fx-padding: 11 12 11 12;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.nav-item:hover {
+    -fx-background-color: -sv-sidebar-hover;
+    -fx-text-fill: #FFFFFF;
+}
+
+.nav-item.active {
+    -fx-background-color: -sv-sidebar-active;
+    -fx-text-fill: #FFFFFF;
+}
+
+.sidebar-footer {
+    -fx-padding: 14 10 0 10;
+    -fx-border-color: #2A3446;
+    -fx-border-width: 1 0 0 0;
+}
+
+.footer-line {
+    -fx-text-fill: #7C8798;
+    -fx-font-size: 11px;
+}
+
+.footer-version {
+    -fx-text-fill: #5A6474;
+    -fx-font-size: 10.5px;
+}
+
+/* ------------------------------ Workspace ------------------------------ */
+.workspace {
+    -fx-background-color: -sv-bg;
+}
+
+/* Barre superieure : recherche alignee a droite */
+.topbar {
+    -fx-padding: 0 36 0 36;
+    -fx-min-height: 74;
+    -fx-pref-height: 74;
+    -fx-border-color: -sv-border;
+    -fx-border-width: 0 0 1 0;
+}
+
+.search {
+    -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: -sv-neutral-border;
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 12.5px;
+    -fx-prompt-text-fill: -sv-hint;
+    -fx-text-fill: -sv-text;
+}
+
+.search:focused {
+    -fx-border-color: #93C5FD;
+}
+
+/* Bande de titre pleine largeur */
+.title-strip {
+    -fx-background-color: -sv-strip;
+    -fx-text-fill: -sv-text;
+    -fx-font-size: 15px;
+    -fx-padding: 19 36 19 36;
+}
+
+/* Zone de page defilante */
+.page-scroll {
+    -fx-background-color: -sv-bg;
+    -fx-background: -sv-bg;
+    -fx-padding: 0;
+    -fx-border-width: 0;
+}
+
+.page-scroll > .viewport {
+    -fx-background-color: -sv-bg;
+}
+
+.page-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+}
+
+.page-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #D3D7DE;
+    -fx-background-radius: 5;
+}
+
+.page {
+    -fx-padding: 30 36 40 36;
+    -fx-background-color: -sv-bg;
+}
+
+/* -------------------------------- Sections ------------------------------ */
+.section-label {
+    -fx-text-fill: -sv-text;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 13 0;
+}
+
+.section-gap {
+    -fx-min-height: 26;
+    -fx-pref-height: 26;
+}
+
+.row {
+    -fx-padding: 0 0 11 0;
+}
+
+.file-hint {
+    -fx-text-fill: -sv-muted;
+    -fx-font-size: 13px;
+}
+
+.file-hint.empty {
+    -fx-text-fill: -sv-hint;
+}
+
+.help-text {
+    -fx-text-fill: -sv-hint;
+    -fx-font-size: 12.5px;
+}
+
+/* -------------------------------- Boutons ------------------------------ */
+.btn-neutral {
+    -fx-background-color: -sv-neutral;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: -sv-neutral-border;
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+    -fx-text-fill: #1F2937;
+    -fx-font-size: 12.5px;
+    -fx-padding: 6 16 6 16;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.btn-neutral:hover {
+    -fx-background-color: -sv-neutral-hover;
+}
+
+.btn-neutral:pressed {
+    -fx-background-color: #D8DCE3;
+}
+
+.btn-primary {
+    -fx-background-color: -sv-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-text-fill: white;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 18 7 18;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -sv-accent-dark;
+}
+
+.btn-primary:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
+}

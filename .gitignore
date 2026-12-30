@@ -1,0 +1,28 @@
+# Build Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.vscode/settings.json.local
+.idea/
+*.iml
+*.classpath
+*.project
+
+# Donnees locales (jamais versionnees : vault.db, cles, fichiers .svlt de test)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.svlt
+*.pem
+*.key
+
+# Sous-projets versionnes separement (room-booking, library-app)
+1/
+2/
+
+# Systeme
+.DS_Store
+*~

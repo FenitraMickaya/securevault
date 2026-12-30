@@ -1,0 +1,15 @@
+{
+  "//": "SecureVault - environnement Java 21 LTS (JDK 21 installe via pacman, defaut systeme = 17)",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "/usr/lib/jvm/java-21-openjdk",
+      "default": true
+    }
+  ],
+  "java.import.maven.enabled": true,
+  "java.compile.nullAnalysis.mode": "automatic",
+  "maven.executable.preferMavenWrapper": false,
+  "files.encoding": "utf8",
+  "files.eol": "\n"
+}

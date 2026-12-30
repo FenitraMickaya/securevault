@@ -1,0 +1,30 @@
+/* =====================================================================
+   SecureVault - theme "vault"
+   Identite : outil utilitaire. Sidebar ardoise profonde, contenu blanc,
+   bleu franc pour les actions. Aucun relief.
+
+   Un seul theme : le design a ete valide sur ce langage. Le fichier reste
+   separe de base.css pour pouvoir en ajouter un second sans refonte.
+   ===================================================================== */
+
+.root {
+    -sv-sidebar:        #1A2130;
+    -sv-sidebar-hover:  #232C3D;
+    -sv-sidebar-active: #2A3446;
+    -sv-sidebar-text:   #C3CAD6;
+    -sv-brand:          #4F8EF7;
+    -sv-bg:             #FFFFFF;
+    -sv-strip:          #F2F3F5;
+    -sv-border:         #E3E6EB;
+    -sv-text:           #111827;
+    -sv-muted:          #6B7280;
+    -sv-hint:           #9CA3AF;
+    -sv-accent:         #2563EB;
+    -sv-accent-dark:    #1D4ED8;
+    -sv-neutral:        #EDEFF3;
+    -sv-neutral-hover:  #E3E6EC;
+    -sv-neutral-border: #D8DCE3;
+
+    -fx-font-family: "Noto Sans";
+    -fx-font-size: 14px;
+}
